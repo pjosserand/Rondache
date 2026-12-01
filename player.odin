@@ -54,7 +54,7 @@ init_player :: proc()
 	//sprite
 	player_sprite.size = {32,32}
 	player_sprite.offset = player_sprite.size / 2
-	player_sprite.color = rl.RED
+	player_sprite.color = rl.DARKGREEN
 
 	//shoot cooldown
 	player_shoot.shoot_cooldown.active = false
