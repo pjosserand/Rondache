@@ -19,6 +19,7 @@ InputPC :: struct
 	arrow_right : proc(),
 	arrow_down : proc(),
 	arrow_up : proc(),
+	space : proc()
 }
 
 InputGamepad::struct
@@ -92,6 +93,7 @@ init_input :: proc()
 	pc_inputs.arrow_right = move_right_command
 	pc_inputs.arrow_down = move_down_command
 	pc_inputs.arrow_up = move_up_command
+	pc_inputs.space = shoot_command
 
 	//Gamepad
 	gamepad_inputs.LeftStickXAxis = move_horizontal_axis_command
@@ -195,6 +197,15 @@ handle_input_pc_zqsd :: proc()
 handle_input_pc::proc()
 {
 	handle_input_pc_zqsd()
+
+	if rl.IsKeyDown(.SPACE)
+    {
+    	if pc_inputs.space == nil
+     	{
+      		fmt.println("handle_input_pc : Error Space not bind")
+     	}
+      	pc_inputs.space()
+    }
 }
 
 handle_input_begin :: proc()
