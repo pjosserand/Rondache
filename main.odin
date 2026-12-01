@@ -1,5 +1,6 @@
 package main
 
+import "vendor:darwin/CoreVideo"
 import "vendor:windows/GameInput"
 import "core:fmt"
 
@@ -151,6 +152,8 @@ main :: proc()
 
 	init_bullet_test()
 
+	init_enemy()
+
 	for rl.WindowShouldClose() == false
 	{
 
@@ -164,6 +167,8 @@ main :: proc()
 
 		update_all_bullet_movement(bullet_player_pool[:], delta_time)
 
+		check_enemy_collision()
+
 		rl.BeginDrawing()
 		rl.ClearBackground(rl.BLANK)
 		//Draw Game Area
@@ -173,8 +178,13 @@ main :: proc()
 
 		draw_bullet(bullet_player_pool[:])
 
+		draw_enemy()
+
+
 		resolution_debug : cstring =fmt.ctprintf("screen size %v \ngame area position %v\ngame area size %v ",game.window_size, game.position, game.game_size)
 		rl.DrawText(resolution_debug , 0 , 10, 20,rl.WHITE)
+
+
 
 		rl.EndDrawing()
 	}

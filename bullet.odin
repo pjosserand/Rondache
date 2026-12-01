@@ -28,6 +28,7 @@ Bullet :: struct
 
 bullet_test_move : BulletMovementData
 bullet_test_sprite : BulletSpriteData
+bullet_test_collision : CircleCollider
 
 init_bullet_test::proc()
 {
@@ -37,6 +38,9 @@ init_bullet_test::proc()
 
 	bullet_test_move.direction = {0,-1}
 	bullet_test_move.speed = 300
+
+	bullet_test_collision.radius = 16
+	bullet_test_collision.debug_color = rl.WHITE
 }
 
 bullet_player_pool : [500]Bullet
