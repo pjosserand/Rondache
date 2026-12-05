@@ -167,6 +167,8 @@ main :: proc()
 
 		update_all_bullet_movement(bullet_player_pool[:], delta_time)
 
+		update_health_manager()
+
 		check_enemy_collision()
 
 		rl.BeginDrawing()
@@ -180,9 +182,11 @@ main :: proc()
 
 		draw_enemy()
 
+		frame_debug : cstring =fmt.ctprintf("frame time %v \nfps %v\n ",delta_time, rl.GetFPS())
+		rl.DrawText(frame_debug , 0 , 10, 20,rl.WHITE)
 
 		resolution_debug : cstring =fmt.ctprintf("screen size %v \ngame area position %v\ngame area size %v ",game.window_size, game.position, game.game_size)
-		rl.DrawText(resolution_debug , 0 , 10, 20,rl.WHITE)
+		rl.DrawText(resolution_debug , 0 , 50, 20,rl.WHITE)
 
 
 
