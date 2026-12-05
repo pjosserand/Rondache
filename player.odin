@@ -24,14 +24,6 @@ PlayerShootData :: struct
 	shoot_cooldown : Timer
 }
 
-Timer::struct
-{
-	active: bool,
-	current_time : f32,
-	max_time : f32,
-
-	end_timer_delegate : proc(),
-}
 
 shoot_cooldown : Timer
 
@@ -119,51 +111,6 @@ launch_shoot_cool_down::proc()
 	launch_timer(&player_shoot.shoot_cooldown)
 }
 
-launch_timer::proc(timer : ^Timer)
-{
-	if timer == nil
-	{
-		return
-	}
-
-	timer.current_time = 0.0
-	timer.active = true
-}
-
-update_timer :: proc(timer : ^Timer, dt : f32)
-{
-	if timer == nil
-	{
-		return
-	}
-
-	if timer.active == false
-	{
-		return
-	}
-
-	timer.current_time += dt
-	if timer.current_time >= timer.max_time
-	{
-		end_timer(timer)
-	}
-}
-
-end_timer :: proc(timer : ^Timer)
-{
-	if timer == nil
-	{
-		return
-	}
-	timer.active = false
-
-	if timer.end_timer_delegate == nil
-	{
-		return
-	}
-
-	timer.end_timer_delegate()
-}
 
 end_timer_shoot_cooldown :: proc()
 {
