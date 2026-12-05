@@ -148,9 +148,13 @@ main :: proc()
 
 	init_input()
 
-	init_bullet_pool(bullet_player_pool[:])
-
 	init_bullet_test()
+
+	init_bullet_pool(bullet_player_pool[:] , bullet_test_move, bullet_test_sprite, bullet_test_collision)
+
+	init_letal_bullet()
+
+	init_bullet_pool(letal_bullet[:] , letal_bullet_move, letal_bullet_sprite, letal_bullet_collision)
 
 	init_enemy()
 
@@ -165,7 +169,11 @@ main :: proc()
 
 		update_player(delta_time)
 
+		update_enemy(delta_time)
+
 		update_all_bullet_movement(bullet_player_pool[:], delta_time)
+
+		update_all_bullet_movement(letal_bullet[:], delta_time)
 
 		update_health_manager()
 
@@ -180,14 +188,15 @@ main :: proc()
 
 		draw_bullet(bullet_player_pool[:])
 
+		draw_bullet(letal_bullet[:])
+
 		draw_enemy()
 
 		frame_debug : cstring =fmt.ctprintf("frame time %v \nfps %v\n ",delta_time, rl.GetFPS())
-		rl.DrawText(frame_debug , 0 , 10, 20,rl.WHITE)
+		rl.DrawText(frame_debug , 10 , 10, 20,rl.WHITE)
 
 		resolution_debug : cstring =fmt.ctprintf("screen size %v \ngame area position %v\ngame area size %v ",game.window_size, game.position, game.game_size)
-		rl.DrawText(resolution_debug , 0 , 50, 20,rl.WHITE)
-
+		rl.DrawText(resolution_debug , 10 , 50, 20,rl.WHITE)
 
 
 		rl.EndDrawing()

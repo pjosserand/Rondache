@@ -38,6 +38,7 @@ shoot_cooldown : Timer
 player_move : PlayerMovementData
 player_sprite : PlayerSpriteData
 player_shoot : PlayerShootData
+player_gun_data : GunData
 
 init_player :: proc()
 {
@@ -58,13 +59,19 @@ init_player :: proc()
 
 	//shoot cooldown
 	player_shoot.shoot_cooldown.active = false
-	player_shoot.shoot_cooldown.max_time = 0.5
+	player_shoot.shoot_cooldown.max_time = 0.25
 	player_shoot.shoot_cooldown.current_time = 0.0
 	player_shoot.shoot_cooldown.end_timer_delegate = end_timer_shoot_cooldown
 
 	player_shoot.can_shoot = true
 	player_shoot.shoot_offset = {0,	-32}
 
+
+	c : Canon
+	c.position = {0,-32}
+	append(&player_gun_data.canons,c)
+
+	player_gun_data.cooldown_timer.max_time = 0.25
 }
 
 update_player_movement :: proc()
@@ -80,10 +87,10 @@ update_player_movement :: proc()
 	player_move.position.y = clamp(player_move.position.y , f32(get_game_position().y) + player_sprite.offset.y, f32((get_game_size().y +get_game_position().y)) -  player_sprite.offset.y )
 }
 
-
 update_player::proc(dt : f32)
 {
 	update_timer(&player_shoot.shoot_cooldown,dt)
+	update_timer(&player_gun_data.cooldown_timer,dt)
 
 	update_player_movement()
 	update_player_shoot()
@@ -93,14 +100,17 @@ update_player_shoot :: proc()
 {
 	if player_input.input_shoot == true
 	{
+		gun_shoot(&player_gun_data,player_move.position,bullet_player_pool[:])
+		/*
 		if 	player_shoot.can_shoot == true
 		{
 			fmt.println("player is shooting")
-			bullet_test_move.position = player_move.position + player_shoot.shoot_offset
-			create_bullet(bullet_player_pool[:],bullet_test_move,bullet_test_sprite)
+			create_bullet(bullet_player_pool[:],player_move.position + player_shoot.shoot_offset)
 			player_shoot.can_shoot  = false
 			launch_shoot_cool_down()
 		}
+
+		*/
 	}
 }
 
